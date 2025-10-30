@@ -1,0 +1,65 @@
+<!-- register.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-lg mx-auto p-6 bg-white shadow-lg rounded-lg mt-8">
+    <h2 class="text-2xl font-semibold text-center mb-6">Register</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-4">
+            <label for="id_username" class="block text-gray-700">Username</label>
+            {{ form.username }}
+        </div>
+        
+        <div class="mb-4">
+            <label for="id_email" class="block text-gray-700">Email</label>
+            {{ form.email }}
+        </div>
+        
+        <div class="mb-4">
+            <label for="id_password" class="block text-gray-700">Password</label>
+            {{ form.password }}
+        </div>
+
+        <div class="mb-4">
+            <label for="id_user_type" class="block text-gray-700">User Type</label>
+            {{ form.user_type }}
+        </div>
+
+        <div class="mb-4">
+            <label for="id_blood_group" class="block text-gray-700">Blood Group</label>
+            {{ form.blood_group }}
+        </div>
+
+        <div class="mb-4">
+            <label for="id_age" class="block text-gray-700">Age</label>
+            {{ form.age }}
+        </div>
+
+        <div class="mb-4">
+            <label for="id_gender" class="block text-gray-700">Gender</label>
+            {{ form.gender }}
+        </div>
+
+        <div class="mb-4">
+            <label for="id_birthdate" class="block text-gray-700">Birthdate</label>
+            {{ form.birthdate }}
+        </div>
+
+        <div class="mb-4">
+            <label for="id_profile_image" class="block text-gray-700">Profile Image</label>
+            {{ form.profile_image }}
+        </div>
+
+        {% if form.user_type.value == 'Donor' %}
+        <div class="mb-4">
+            <label for="id_is_available" class="block text-gray-700">Available for Donation</label>
+            {{ form.is_available }}
+        </div>
+        {% endif %}
+
+        <button type="submit" class="w-full py-2 bg-blue-500 text-white rounded hover:bg-blue-600 mt-4">Register</button>
+    </form>
+</div>
+{% endblock %}

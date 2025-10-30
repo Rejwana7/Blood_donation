@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<div class="w-3/4 p-6">
+    <h2 class="text-2xl font-bold mb-4">All Donations</h2>
+    <table class="min-w-full bg-white shadow rounded mb-6">
+        <thead>
+            <tr class="bg-gray-200">
+                <th class="p-4">Donor</th>
+                <th class="p-4">Blood Group</th>
+                <th class="p-4">Units</th>
+                <th class="p-4">Status</th>
+                <th class="p-4">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for donation in donations %}
+            <tr class="border-b">
+                <td class="p-4">{{ donation.donor.user.username }}</td>
+                <td class="p-4">{{ donation.blood_group }}</td>
+                <td class="p-4">{{ donation.units }}</td>
+                <td class="p-4">{{ donation.status }}</td>
+                <td class="p-4">
+                    {% if donation.status == 'Pending' %}
+                    <a href="{% url 'approve_donation' donation.id %}" class="bg-green-500 text-white px-3 py-1 rounded">Approve</a>
+                    <a href="{% url 'reject_donation' donation.id %}" class="bg-red-500 text-white px-3 py-1 rounded">Reject</a>
+                    {% else %}
+                    <span class="text-gray-500">Processed</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

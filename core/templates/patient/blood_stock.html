@@ -1,0 +1,31 @@
+{% extends 'patient/patient_base.html' %}
+
+{% block content %}
+<div class="p-6">
+    <h2 class="text-2xl font-bold mb-4">Available Blood Stock</h2>
+    <p class="mb-4">Here is the current availability of blood stock in our inventory.</p>
+</div>
+
+<!-- Blood Stock - Card Layout -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+</div>
+
+<!-- Total Blood Stock --> {% for stock in blood_stocks %}
+    <div class="bg-white border border-gray-300 rounded-lg shadow-lg p-4">
+        <h4 class="text-lg font-bold mb-2">{{ stock.blood_group }}</h4>
+        <p>Available Units: <span class="font-bold">{{ stock.units }}</span></p>
+        
+        <!-- Show 'No blood stock available' message only when units are 0 -->
+        {% if stock.units == 0 %}
+        <div class="col-span-full text-center">
+            <p class="text-gray-600">No blood stock available.</p>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+<div class="mt-8 p-6 bg-gray-50 border-t-4 border-indigo-500 rounded-lg shadow-md">
+    <h3 class="text-xl font-semibold">Total Blood Stock</h3>
+    <p class="text-lg font-bold mt-2">Total Units Available: {{ total_units }}</p>
+</div>
+{% endblock %}

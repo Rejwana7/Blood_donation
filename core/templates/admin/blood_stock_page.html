@@ -1,0 +1,26 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block content %}
+
+
+<div class="container mx-auto p-6">
+    <h2 class="text-2xl font-bold mb-4">Blood Stock</h2>
+
+    <!-- Blood Stock Cards -->
+    <div class="grid grid-cols-2 gap-4">
+        {% for stock in blood_stocks %}
+        <div class="bg-white p-6 rounded shadow">
+            <h3 class="text-xl font-bold">{{ stock.blood_group }}</h3>
+            <p class="mt-2">Units Available: <span class="font-bold">{{ stock.units }}</span></p>
+        </div>
+
+       
+        {% endfor %}
+    </div>
+
+    <!-- Total Blood Stock -->
+    <div class="mt-6">
+        <h3 class="text-lg font-bold">Total Blood Units: {{ total_units }}</h3>
+    </div>
+</div>
+{% endblock %}

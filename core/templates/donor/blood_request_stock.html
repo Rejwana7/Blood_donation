@@ -1,0 +1,74 @@
+{% extends 'donor/donor_base.html' %}
+
+{% block content %}
+<div class="container mx-auto p-6 bg-white shadow-md rounded-lg">
+    <h1 class="text-2xl font-semibold text-center mb-4">Blood Request From Stock</h1>
+
+    {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+                <div class="text-sm {% if message.tags %}text-{{ message.tags }}{% else %}text-red-600{% endif %}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST" class="space-y-4" id="stock-request-form">
+        {% csrf_token %}
+       {{ form.blood_group.as_hidden }} 
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Donor Name</label>
+            <input type="text" value="{{ request.user.username }}" readonly class="block w-full px-4 py-2 rounded-md border-gray-300">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Request For (Optional)</label>
+            {{ form.requested_for }}
+            <p class="text-sm text-gray-500">Choose a registered patient (only patients listed). Leave empty if for yourself or use Unregistered Patient field below.</p>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Unregistered Patient Name (Optional)</label>
+            {{ form.requested_for_name }}
+            <p class="text-sm text-gray-500">If patient not registered, fill name and choose blood group below.</p>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Blood Group</label>
+            {{ form.blood_group_manual }}
+            <p class="text-sm text-gray-500">Auto-filled when you select a registered patient. For unregistered patient or self, edit/select as needed.</p>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Units of Blood</label>
+            {{ form.units }}
+        </div>
+
+        <button type="submit" class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">Submit Request</button>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const requestedFor = document.getElementById('id_requested_for');
+    const bloodGroupSelect = document.getElementById('id_blood_group_manual');
+
+    if (requestedFor) {
+        requestedFor.addEventListener('change', function() {
+            const id = this.value;
+            if (!id) {
+                // if no patient selected, we might reset blood group to user's BG (optional)
+                return;
+            }
+            fetch("{% url 'get_blood_group' 0 %}".replace('/0/', '/' + id + '/'))
+                .then(resp => resp.json())
+                .then(data => {
+                    if (data.blood_group && bloodGroupSelect) {
+                        bloodGroupSelect.value = data.blood_group;
+                    }
+                })
+                .catch(err => console.error(err));
+        });
+    }
+});
+</script>
+{% endblock %}

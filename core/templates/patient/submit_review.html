@@ -1,0 +1,68 @@
+{% extends 'patient/patient_base.html' %}
+{% block content %}
+<div class="flex justify-center items-center min-h-screen bg-gray-100">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-lg">
+        <!-- Form Header -->
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Submit Your Review</h2>
+        
+        <!-- Donor Name Display -->
+        <div class="mb-4">
+            <label class="block text-gray-700 font-medium mb-2">Patient Name:</label>
+            <div class="p-2 bg-gray-100 border border-gray-300 rounded-md text-gray-800">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </div>
+        </div>
+
+        <!-- Review Form -->
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <!-- Review Text Field -->
+            <div class="mb-6">
+                <label for="id_review_text" class="block text-gray-700 font-medium mb-2">Review Text</label>
+                <textarea 
+                    id="id_review_text" 
+                    name="review_text" 
+                    class="w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" 
+                    rows="4"
+                    placeholder="Write your review here...">{{ form.review_text.value }}</textarea>
+                {% if form.review_text.errors %}
+                {% for error in form.review_text.errors %}
+                <p class="text-red-500 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- Rating Field -->
+            <div class="mb-6">
+                <label for="id_rating" class="block text-gray-700 font-medium mb-2">Rating</label>
+                <select 
+                    id="id_rating" 
+                    name="rating" 
+                    class="w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <option value="">Select Rating</option>
+                    {% for value, label in form.rating.field.choices %}
+                    <option value="{{ value }}" {% if value == form.rating.value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                    {% endfor %}
+                </select>
+                {% if form.rating.errors %}
+                {% for error in form.rating.errors %}
+                <p class="text-red-500 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex justify-center">
+                <button
+                    type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                >
+                    Submit Review
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

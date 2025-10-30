@@ -1,0 +1,41 @@
+{% extends 'donor/donor_base.html' %}
+
+{% block content %}
+<div class="container mx-auto p-6 bg-white shadow-md rounded-lg">
+    <h1 class="text-2xl font-semibold text-center mb-4">Blood Donation Form</h1>
+
+    <!-- Display success or error messages -->
+    {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+                <div class="text-sm text-red-600">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-4">
+            <label for="name" class="block text-sm font-medium text-gray-700">Donor Name</label>
+            <input type="text" name="name" id="name" value="{{ form.name.value }}" readonly class="mt-1 block w-full px-4 py-2 rounded-md border-gray-300">
+        </div>
+
+        <div class="mb-4">
+            <label for="address" class="block text-sm font-medium text-gray-700">Donor Address</label>
+            <input type="text" name="address" id="address" value="{{ form.address.value }}" readonly class="mt-1 block w-full px-4 py-2 rounded-md border-gray-300">
+        </div>
+
+       
+        <div class="mb-4">
+            <label for="blood_group" class="block text-sm font-medium text-gray-700">Blood Group</label>
+            <input type="text" name="blood_group" id="blood_group" value="{{ form.blood_group.value }}" readonly class="mt-1 block w-full px-4 py-2 rounded-md border-gray-300">
+        </div>
+        <div class="mb-4">
+            <label for="units" class="block text-sm font-medium text-gray-700">Units of Blood</label>
+            {{ form.units }}
+        </div>
+
+        <button type="submit" class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">Donate Blood</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+
+ <!-- banner -->
+<section class="bg-black w-full">
+    <div class="carousel carousel-inner w-full border-3 border-red-700 overflow-hidden">
+        <div id="carouselSlides" class="carousel-items flex transition-transform duration-1000 ease-in-out w-full">
+            <div id="slide1" class="carousel-item relative w-full flex-shrink-0">
+                <div class="flex flex-col lg:flex-row justify-between gap-30 lg:px-20">
+                    <div class="flex flex-col justify-center p-10 space-y-3 mt-10 md:mt-5 lg:mt-0">
+                        <h2 class="text-white font-bold text-[35px] lg:text-[60px]">Save a Life.<br> Donate Blood</h2>
+                        <p class="text-lg">One pint of blood can save a life</p>
+                        <div class="rounded">
+                            <a href="{% url 'login' %}" class="btn bg-[#ee3d32] border-none text-white">Donate </a>
+                            
+                        </div>
+                    </div>
+                    <img src="{% static 'banner-2-removebg-preview.png' %}" class="w-full lg:w-1/2 pr-20 mb-10" />
+                </div>
+            </div>
+
+            <div id="slide2" class="carousel-item relative w-full flex-shrink-0">
+                <div class="flex flex-col lg:flex-row justify-between gap-30 lg:px-20">
+                    <div class="flex flex-col justify-center p-10 w-full lg:w-1/2 space-y-3 mt-10 md:mt-5 lg:mt-0">
+                        <h2 class="text-white font-bold text-[35px] lg:text-[40px]">Your blood donation matters. Give Today!</h2>
+                        <p class="text-lg">All types of blood are needed to help patients</p>
+                        <div class="rounded">
+                            <a href="{% url 'login' %}" class="btn bg-[#ee3d32] border-none text-white">Donate </a>
+                            
+                        </div>
+                    </div>
+                    <img src="{% static 'banner-4-removebg-preview.png' %}" class="w-full lg:w-1/2 pr-20 mb-10" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="mt-12">
+    <section class="">
+      <!-- text section -->
+      <div class="flex flex-col justify-center items-center space-y-4">
+          <h4 class="text-blue-400 ">GET INVOLVED</h4>
+          <p class="text-5xl font-extrabold">Ways to help</p>
+          <hr class="w-24 border-1 border-red-600">
+
+      </div>
+      <!-- bottom -->
+       <div class="  w-11/12 lg:max-w-screen-xl mx-auto  mt-16">
+         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full  mx-auto">
+          <div class="card bg-base-100 image-full  shadow-xl  ">
+              <figure>
+                <img
+                  src="{% static 'waystohelp2.jpg'%}"
+                  alt="" />
+              </figure>
+              <div class="card-body  relative">
+               <div class="absolute bottom-8 space-y-4">
+                  <h2 class="card-title font-bold text-white">Donate Blood</h2>
+                  <p class="">Donate blood today. Help save lives</p>
+                  <div class="card-actions ">
+                   
+                    <a href="{% url 'login' %}" class="btn bg-[#ee3d32] border-none text-white">Donate Now</a>
+                  </div>
+               </div>
+              </div>
+            </div>
+            <!-- card-2 -->
+            <div class="card bg-base-100 image-full w-full  mx-auto  shadow-xl">
+              <figure>
+                <img
+                  src="{% static 'waystohelp2.jpg'%}"
+                  alt="" />
+              </figure>
+              <div class="card-body relative">
+                <div class="absolute bottom-8 space-y-3">
+                  <h2 class="card-title font-bold">Volunteer Team</h2>
+                <p>We are always looking for your help.</p>
+                <div class="card-actions ">
+                  
+                  <a href="{% url 'register' %}" class="btn bg-[#ee3d32] border-none text-white">Become a volunteer</a>
+                </div>
+                </div>
+              </div>
+            </div>
+         </div>
+       </div>
+       <!-- end grid -->
+    
+    </section>
+    <!-- end -->
+
+    <!-- about us -->
+    <section id="about" class="bg-gray-100 py-16">
+      <div class="max-w-screen-xl mx-auto px-6 lg:px-8">
+          <!-- Section Title -->
+          <div class="text-center mb-12">
+              <h2 class="text-4xl font-bold text-red-700 mb-4">About Us</h2>
+              <p class="text-lg text-gray-600">Dedicated to Saving Lives Through Blood Donation</p>
+          </div>
+  
+          <!-- About Content -->
+          <div class="flex flex-col lg:flex-row items-center gap-10">
+              <!-- Image -->
+              <div class="w-full lg:w-1/2">
+                  <img src="{% static 'waystohelp.jpeg' %}" alt="Blood donation" class="w-full h-auto rounded-lg shadow-lg">
+              </div>
+  
+              <!-- Text Content -->
+              <div class="w-full lg:w-1/2 space-y-6">
+                  <h3 class="text-3xl font-bold text-gray-800">Our Mission</h3>
+                  <p class="text-gray-700">
+                      Our mission is to support patients in need by connecting blood donors with those who need life-saving blood. Every day, our community of dedicated volunteers and medical staff works tirelessly to provide safe, accessible blood for hospitals and patients.
+                  </p>
+                  <h3 class="text-3xl font-bold text-gray-800">Why Donate Blood?</h3>
+                  <p class="text-gray-700">
+                      Blood donation is a selfless act that directly impacts lives. From emergency situations to chronic conditions, the demand for blood is constant. Just one pint of blood can save up to three lives, making every donation incredibly valuable.
+                  </p>
+                  <!-- <div>
+                      <button class="btn bg-red-700 text-white border-none px-6 py-3 rounded-full shadow-md hover:bg-red-800">Donate Now</button>
+                  </div> -->
+              </div>
+          </div>
+      </div>
+  </section>
+  
+  </main>
+
+
+  <script>
+    // JavaScript to auto-slide the carousel from left to right
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-item');
+    const totalSlides = slides.length;
+    const carousel = document.getElementById('carouselSlides');
+
+    function autoSlide() {
+        // Move to the next slide
+        currentSlide = (currentSlide + 1) % totalSlides;
+
+        // Shift the slides horizontally by using transform
+        const offset = -100 * currentSlide; // Move by 100% per slide
+        carousel.style.transform = `translateX(${offset}%)`;
+    }
+
+    // Set interval for auto sliding every 3 seconds
+    setInterval(autoSlide, 5000); // 3000 ms = 3 seconds
+</script>
+{% endblock %}

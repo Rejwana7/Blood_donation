@@ -1,0 +1,97 @@
+{% extends 'donor/donor_base.html' %}
+
+{% block content %}
+{% include 'messages.html' %}
+{% if form.non_field_errors %}
+{% for error in form.non_field_errors %}
+<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-2" role="alert">
+    <p class="font-bold">Error!</p>
+    <p class="block sm:inline">{{ error }}</p>
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="w-full max-w-md bg-white shadow-lg rounded-lg p-6">
+    <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">Request Blood</h1>
+
+    <!-- Display success or error messages -->
+   
+   
+    <!-- Blood Request Form -->
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        <!-- Render each form field manually for better control -->
+        {% for hidden_field in form.hidden_fields %}
+        {{ hidden_field.errors }}
+        {{ hidden_field }}
+        {% endfor %}
+        <div>
+            <label class="block text-gray-700 font-medium">Logged-in Donor:</label>
+            <div class="w-full mt-1 px-3 py-2 bg-gray-100 text-gray-700 border border-gray-300 rounded-lg">
+                {{ request.user.username }}
+            </div>
+        </div>
+<!-- Blood Group Field -->
+        <div class="w-full md:w-1/2 px-3">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="{{ form.first_name.id_for_label }}">
+                {{ form.blood_group.label }}
+            </label>
+            {{ form.blood_group }}
+            {% if form.blood_group.errors %}
+            {% for error in form.blood_group.errors %}
+            <p class="text-red-600 text-sm italic">{{ error }}</p>
+            {% endfor %}
+            {% endif %}
+        </div>
+    
+       
+       
+    
+        <!-- Units Field -->
+        
+
+        <div class="w-full md:w-1/2 px-3">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="{{ form.first_name.id_for_label }}">
+                {{ form.units.label }}
+            </label>
+            {{ form.units }}
+            {% if form.units.errors %}
+            {% for error in form.units.errors %}
+            <p class="text-red-600 text-sm italic">{{ error }}</p>
+            {% endfor %}
+            {% endif %}
+        </div>
+    
+        <!-- Request from Other Donor -->
+        
+
+        <div class="w-full md:w-1/2 px-3">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="{{ form.first_name.id_for_label }}">
+                {{ form.fulfill_from_donor.label }}
+            </label>
+            {{ form.units }}
+            {% if form.fulfill_from_donor.errors %}
+            {% for error in form.fulfill_from_donor.errors %}
+            <p class="text-red-600 text-sm italic">{{ error }}</p>
+            {% endfor %}
+            {% endif %}
+        </div>
+    
+        <!-- Submit Button -->
+        <div>
+            <button type="submit" class="w-full bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                Submit Request
+            </button>
+        </div>
+       
+    </form>
+
+    <!-- Link to go back to the dashboard -->
+    <p class="mt-4 text-center">
+        <a href="{% url 'donor_dashboard' %}" class="text-blue-500 hover:underline">Back to Dashboard</a>
+    </p>
+</div>
+
+
+
+{% endblock %}

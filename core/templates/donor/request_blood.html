@@ -1,0 +1,51 @@
+{% extends 'donor/donor_base.html' %}
+
+{% block content %}
+{% include 'messages.html' %}
+
+{% if form.non_field_errors %}
+    {% for error in form.non_field_errors %}
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-2" role="alert">
+        <p class="font-bold">Error!</p>
+        <p class="block sm:inline">{{ error }}</p>
+    </div>
+    {% endfor %}
+{% endif %}
+
+<div class="w-full max-w-md bg-white shadow-lg rounded-lg p-6">
+    <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">Request Blood</h1>
+
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+
+        <!-- Render form fields -->
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">Request Blood</button>
+    </form>
+
+    <!-- Display Available Blood Stock -->
+    <h2 class="mt-6 text-xl font-bold">Available Blood Stock</h2>
+    <table class="mt-4">
+        <thead>
+            <tr>
+                <th>Blood Group</th>
+                <th>Units Available</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stock in available_stock %}
+            <tr>
+                <td>{{ stock.blood_group }}</td>
+                <td>{{ stock.units }} units</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No available stock</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

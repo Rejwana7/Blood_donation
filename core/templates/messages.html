@@ -1,0 +1,26 @@
+{% for message in messages %}
+    <div class="bg-{{ message.tags }}-100 bg-teal-100  b border-t-4 border-{{ message.tags }}-500 rounded-b text-{{ message.tags }}-900 px-4 py-3 shadow-md mt-2" role="alert">
+        <div class="flex">
+            <div class="py-1">
+                <!-- Icon for each message type -->
+                {% if message.tags == 'success' %}
+                    <svg class="fill-current h-6 w-6 text-green-500 mr-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm-1-4l5-5-1.4-1.4L9 11.2l-1.6-1.6L6 10l3 3z"/></svg>
+                {% elif message.tags == 'warning' %}
+                    <svg class="fill-current h-6 w-6 text-yellow-500 mr-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm-1-4h2v-2h-2v2zm0-4h2V5h-2v5z"/></svg>
+                {% elif message.tags == 'error' %}
+                    <svg class="fill-current h-6 w-6 text-red-500 mr-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm-1-4h2v-6h-2v6zm0-8h2V5h-2v2z"/></svg>
+                {% else %}
+                    <svg class="fill-current h-6 w-6 text-blue-500 mr-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.93 17.07A10 10 0 1 1 17.07 2.93 10 10 0 0 1 2.93 17.07z"/></svg>
+                {% endif %}
+            </div>
+            <div>
+                <p class="font-bold">{{ message.tags|title }}!</p>
+                <p class="text-sm">{{ message }}</p>
+            </div>
+        </div>
+    </div>
+
+
+
+    
+{% endfor %}

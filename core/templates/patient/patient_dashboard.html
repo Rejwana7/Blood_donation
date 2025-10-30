@@ -1,0 +1,40 @@
+{% extends 'patient/patient_base.html' %}
+
+{% block content %}
+
+<div class="p-6">
+    <h2 class="text-2xl font-bold mb-4">Patient Dashboard</h2>
+    <p>Welcome, {{ request.user.username }}! Your blood group is {{ user.account.blood_group }}.</p>
+</div>
+
+<!-- Blood Request History -->
+<h3 class="text-xl font-semibold mt-6 mb-3">Your Blood Request History</h3>
+<table class="min-w-full mt-4 border border-gray-300 table-auto">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="border p-2 text-left">Blood Group</th>
+            <th class="border p-2 text-left">Units</th>
+            <th class="border p-2 text-left">Status</th>
+            <th class="border p-2 text-left">Request Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for blood_request in blood_requests %}
+        <tr class="hover:bg-gray-50">
+            <td class="border p-2">{{ blood_request.blood_group }}</td>
+            <td class="border p-2">{{ blood_request.units }}</td>
+            <td class="border p-2">{{ blood_request.status }}</td>
+            <td class="border p-2">{{ blood_request.request_date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="border p-2 text-center">No blood requests found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+{% endblock %}
+
+

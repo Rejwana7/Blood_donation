@@ -1,0 +1,43 @@
+{% extends 'donor/donor_base.html' %}
+{% load static %}
+{% block hide_sidebar %}True{% endblock %}
+{% block content %}
+
+<!-- Profile Card -->
+<div class="flex justify-center items-center min-h-screen">
+    <div class="card w-96 bg-white shadow-xl rounded-lg p-6">
+        <figure class="mb-4">
+            <!-- Profile Image -->
+            {% if user_account.profile_image %}
+                <img 
+                    src="{{ user_account.profile_image.url }}" 
+                    alt="Profile Image" 
+                    class="rounded-full w-32 h-32 object-cover border-4 border-primary mx-auto"
+                />
+            {% else %}
+                <img 
+                    src="{% static 'account/images/default_pic.jpg' %}" 
+                    alt="Default Profile Image" 
+                    class="rounded-full w-32 h-32 object-cover border-4 border-primary mx-auto"
+                />
+            {% endif %}
+        </figure>
+        <div class="text-center">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-2">{{ user_account.user.username }}'s Profile</h2>
+            
+            <!-- Profile Details -->
+            <p class="text-gray-600 mb-1"><span class="font-semibold">Age:</span> {{ user_account.age }}</p>
+            <p class="text-gray-600 mb-1"><span class="font-semibold">Blood Group:</span> {{ user_account.blood_group }}</p>
+            <p class="text-gray-600 mb-1"><span class="font-semibold">Gender:</span> {{ user_account.gender }}</p>
+            <p class="text-gray-600 mb-4"><span class="font-semibold">Address:</span> {{ user_account.address }}</p>
+            
+            <!-- Edit Profile Button -->
+            <a href="{% url 'edit_profile' %}" class="btn btn-primary w-full mt-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg">
+                Edit Profile
+            </a>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

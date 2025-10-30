@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Tailwind CSS and DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 py-10">
+    <div class="max-w-lg mx-auto bg-white shadow-md rounded-lg p-6">
+        <h1 class="text-xl font-bold text-red-600">Welcome to the Blood Management System, {{ user.first_name }}!</h1>
+        <p class="text-gray-600 mt-4">
+            Thank you for registering as a <span class="font-bold">{{ user.account.get_user_type_display }}</span>. 
+            Your role is essential to ensuring timely access to blood for those in need.
+        </p>
+        <p class="text-gray-600 mt-4">
+            You can now:
+        </p>
+        <ul class="list-disc list-inside text-gray-600 mt-2">
+            <li>Request blood for patients in need</li>
+            <li>Check the status of your requests</li>
+            <li>Donate blood and help save lives</li>
+        </ul>
+        <p class="text-gray-600 mt-4">
+            If you have any questions or need assistance, feel free to reach out to us. Together, we can make a difference!
+        </p>
+        <a href="{{ login_url }}" class="mt-6 block text-center bg-red-600 text-white py-2 rounded-lg hover:bg-red-700">
+            Visit LogIn Page
+        </a>
+    </div>
+</body>
+</html>

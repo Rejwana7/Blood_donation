@@ -1,0 +1,54 @@
+{% extends 'donor/donor_base.html' %}
+{% load static %}
+{% block hide_sidebar %}True{% endblock %}
+{% block content %}
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
+    <div class="w-full max-w-md bg-white rounded-lg shadow-md p-6">
+        <!-- Page Title -->
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Change Password</h2>
+
+        <!-- Django Form -->
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            <!-- Password Fields Rendered Dynamically -->
+            {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}" class="block text-gray-700 font-medium mb-2">
+                    {{ field.label }}
+                </label>
+                <input 
+                    type="{{ field.field.widget.input_type }}" 
+                    id="{{ field.id_for_label }}" 
+                    name="{{ field.name }}"
+                    class="w-full border-gray-300 focus:ring focus:ring-blue-200 rounded-lg shadow-sm px-4 py-2"
+                    placeholder="{{ field.label }}"
+                    required
+                >
+                <!-- Display errors below each field -->
+                {% if field.errors %}
+                <p class="text-sm text-red-500 mt-1">{{ field.errors.0 }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <!-- Submit Button -->
+            <div class="mt-4">
+                <button 
+                    type="submit" 
+                    class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300">
+                    Change Password
+                </button>
+            </div>
+        </form>
+
+        <!-- Success Message -->
+        {% if messages %}
+            <div class="mt-4">
+                {% for message in messages %}
+                <p class="text-green-500 text-center font-medium">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'donor/donor_base.html' %}
+
+{% block content %}
+<div class="p-6">
+    <h2 class="text-2xl font-bold mb-4">Donor Dashboard</h2>
+     <p>Welcome, {{ request.user.username }}! Your blood group is {{ blood_group }}.</p>
+</div>
+
+    <!-- Eligible Donors Section -->
+    <h3 class="text-xl font-semibold mt-6 mb-3">Eligible Donors</h3>
+    <table class="min-w-full mt-4 border border-gray-300 table-auto">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border p-2 text-left">Donor Name</th>
+                <th class="border p-2 text-left">Blood Group</th>
+                <th class="border p-2 text-left">Availability</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for donor in donors %}
+            <tr class="{% if donor.is_available %}bg-gray-200{% else %}bg-white{% endif %}">
+                <td class="border p-2">{{ donor.user.username }}</td>
+                <td class="border p-2">{{ donor.blood_group }}</td>
+                <td class="border p-2 text-semibold">{{ donor.is_available|yesno:"Available,Not Available" }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3" class="border p-2 text-center">No eligible donors found.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Donation History Table -->
+    <h3 class="text-xl font-semibold mt-6 mb-3">Donation History</h3>
+    <table class="min-w-full mt-4 border border-gray-300 table-auto">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border p-2 text-left">Blood Group</th>
+                <th class="border p-2 text-left">Units</th>
+                <th class="border p-2 text-left">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for donation in donations %}
+                <tr class="hover:bg-gray-50">
+                    <td class="border p-2">{{ donation.blood_group }}</td>
+                    <td class="border p-2">{{ donation.units }}</td>
+                    <td class="border p-2">{{ donation.status }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3" class="border p-2 text-center">No donation records found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Blood Request History Table -->
+<h3 class="text-xl font-semibold mt-6 mb-3">Your Blood Request History</h3>
+<table class="min-w-full mt-4 border border-gray-300 table-auto">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="border p-2 text-left">Blood Group</th>
+            <th class="border p-2 text-left">Units</th>
+            <th class="border p-2 text-left">Status</th>
+            <th class="border p-2 text-left">Request Date</th>
+            <th class="border p-2 text-left">Requested Donor</th>  <!-- New Column -->
+        </tr>
+    </thead>
+    <tbody>
+        {% for blood_request in blood_requests %}
+        <tr class="hover:bg-gray-50">
+            <td class="border p-2">{{ blood_request.blood_group }}</td>
+            <td class="border p-2">{{ blood_request.units }}</td>
+            <td class="border p-2">{{ blood_request.status }}</td>
+            <td class="border p-2">{{ blood_request.request_date }}</td>
+            <td class="border p-2">{{ blood_request.requested_donor_name }}</td>  <!-- Display Donor or Stock -->
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="border p-2 text-center">No request history found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

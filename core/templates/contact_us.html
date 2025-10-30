@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+ <!-- main section -->
+ <main class="mt-6">
+    <section class="">
+      <!-- text section -->
+      <div class="flex flex-col justify-center items-center space-y-4">
+          <h4 class="text-blue-400 ">GET INVOLVED</h4>
+          <p class="text-5xl font-extrabold">Ways to help</p>
+          <hr class="w-24 border-1 border-red-600">
+
+      </div>
+      <!-- bottom -->
+       <div class="  w-11/12 lg:max-w-screen-xl mx-auto  mt-16">
+         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full  mx-auto">
+          <div class="card bg-base-100 image-full  shadow-xl  ">
+              <figure>
+                <img
+                  src="{% static 'waystohelp2.jpg'%}"
+                  alt="" />
+              </figure>
+              <div class="card-body  relative">
+               <div class="absolute bottom-8 space-y-4">
+                  <h2 class="card-title font-bold text-white">Donate Blood</h2>
+                  <p class="">Donate blood today. Help save lives</p>
+                  <div class="card-actions ">
+                    <button class="btn bg-[#ee3d32] border-none text-white">Donate Now</button>
+                  </div>
+               </div>
+              </div>
+            </div>
+            <!-- card-2 -->
+            <div class="card bg-base-100 image-full w-full  mx-auto  shadow-xl">
+              <figure>
+                <img
+                  src="{% static 'waystohelp2.jpg'%}"
+                  alt="" />
+              </figure>
+              <div class="card-body relative">
+                <div class="absolute bottom-8 space-y-3">
+                  <h2 class="card-title font-bold">Volunteer Team</h2>
+                <p>We are always looking for your help.</p>
+                <div class="card-actions ">
+                  <button class="btn bg-[#ee3d32] border-none text-white">Become a volunteer</button>
+                </div>
+                </div>
+              </div>
+            </div>
+         </div>
+       </div>
+       <!-- end grid -->
+    
+    </section>
+    <!-- end -->
+
+    <section>
+    
+ 
+    <section class="bg-gray-50 py-12">
+        <div class="w-11/12 lg:max-w-screen-xl mx-auto">
+            <h2 class="text-3xl font-extrabold text-center mb-6">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <div class="collapse bg-white shadow-lg rounded-lg">
+                    <input type="checkbox" class="peer" />
+                    <div class="collapse-title text-lg font-medium">
+                        Who can donate blood?
+                    </div>
+                    <div class="collapse-content">
+                        <p>Anyone aged 18-65 who meets the health requirements can donate blood.</p>
+                    </div>
+                </div>
+                <div class="collapse bg-white shadow-lg rounded-lg">
+                    <input type="checkbox" class="peer" />
+                    <div class="collapse-title text-lg font-medium">
+                        How often can I donate?
+                    </div>
+                    <div class="collapse-content">
+                        <p>You can donate blood every 56 days if you're in good health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+</main>    
+
+
+{% endblock %}

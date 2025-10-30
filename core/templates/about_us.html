@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+ <!-- main section -->
+ <main class="mt-6">
+    <section class="">
+      <!-- text section -->
+      <div class="flex flex-col justify-center items-center space-y-4">
+          <h4 class="text-blue-400 ">GET INVOLVED</h4>
+          <p class="text-5xl font-extrabold">Ways to help</p>
+          <hr class="w-24 border-1 border-red-600">
+
+      </div>
+      <!-- bottom -->
+       <div class="  w-11/12 lg:max-w-screen-xl mx-auto  mt-16">
+         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full  mx-auto">
+          <div class="card bg-base-100 image-full  shadow-xl  ">
+              <figure>
+                <img
+                  src="{% static 'waystohelp2.jpg'%}"
+                  alt="" />
+              </figure>
+              <div class="card-body  relative">
+               <div class="absolute bottom-8 space-y-4">
+                  <h2 class="card-title font-bold text-white">Donate Blood</h2>
+                  <p class="">Donate blood today. Help save lives</p>
+                  <div class="card-actions ">
+                    <a href="{% url 'login' %}" class="btn bg-[#ee3d32] border-none text-white">Donate Now</a>
+                  </div>
+               </div>
+              </div>
+            </div>
+            <!-- card-2 -->
+            <div class="card bg-base-100 image-full w-full  mx-auto  shadow-xl">
+              <figure>
+                <img
+                  src="{% static 'waystohelp2.jpg'%}"
+                  alt="" />
+              </figure>
+              <div class="card-body relative">
+                <div class="absolute bottom-8 space-y-3">
+                  <h2 class="card-title font-bold">Volunteer Team</h2>
+                <p>We are always looking for your help.</p>
+                <div class="card-actions ">
+                    <a href="{% url 'register' %}" class="btn bg-[#ee3d32] border-none text-white">Become a volunteer</a>
+                </div>
+                </div>
+              </div>
+            </div>
+         </div>
+       </div>
+       <!-- end grid -->
+    
+    </section>
+    <!-- end -->
+
+    <section>
+         <!-- Team Section -->
+    <div class="bg-base-200 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Meet Our Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card bg-base-100 shadow-xl">
+                    <figure>
+                        <img src="{% static 'team1.jpg' %}" alt="Team Member">
+                    </figure>
+                    <div class="card-body">
+                        <h2 class="card-title">Dr. Sarah Johnson</h2>
+                        <p>Medical Director</p>
+                    </div>
+                </div>
+                <div class="card bg-base-100 shadow-xl">
+                    <figure>
+                        <img src="{% static 'team2.jpg' %}" alt="Team Member">
+                    </figure>
+                    <div class="card-body">
+                        <h2 class="card-title">John Doe</h2>
+                        <p>Operations Manager</p>
+                    </div>
+                </div>
+                <div class="card bg-base-100 shadow-xl">
+                    <figure>
+                        <img src="{% static 'team3.jpg' %}" alt="Team Member">
+                    </figure>
+                    <div class="card-body">
+                        <h2 class="card-title">Emily Brown</h2>
+                        <p>Volunteer Coordinator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </section>
+ <!-- about us -->
+ <section id="about" class="bg-gray-100 py-16">
+    <div class="max-w-screen-xl mx-auto px-6 lg:px-8">
+        <!-- Section Title -->
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-red-700 mb-4">About Us</h2>
+            <p class="text-lg text-gray-600">Dedicated to Saving Lives Through Blood Donation</p>
+        </div>
+
+        <!-- About Content -->
+        <div class="flex flex-col lg:flex-row items-center gap-10">
+            <!-- Image -->
+            <div class="w-full lg:w-1/2">
+                <img src="{% static 'waystohelp.jpeg' %}" alt="Blood donation" class="w-full h-auto rounded-lg shadow-lg">
+            </div>
+
+            <!-- Text Content -->
+            <div class="w-full lg:w-1/2 space-y-6">
+                <h3 class="text-3xl font-bold text-gray-800">Our Mission</h3>
+                <p class="text-gray-700">
+                    Our mission is to support patients in need by connecting blood donors with those who need life-saving blood. Every day, our community of dedicated volunteers and medical staff works tirelessly to provide safe, accessible blood for hospitals and patients.
+                </p>
+                <h3 class="text-3xl font-bold text-gray-800">Why Donate Blood?</h3>
+                <p class="text-gray-700">
+                    Blood donation is a selfless act that directly impacts lives. From emergency situations to chronic conditions, the demand for blood is constant. Just one pint of blood can save up to three lives, making every donation incredibly valuable.
+                </p>
+                <!-- <div>
+                    <button class="btn bg-red-700 text-white border-none px-6 py-3 rounded-full shadow-md hover:bg-red-800">Donate Now</button>
+                </div> -->
+            </div>
+        </div>
+    </div>
+</section>
+  <!-- Donor Reviews Section -->
+  <h2 class="text-2xl font-bold text-gray-800 mt-10 mb-4 text-center">What Donors Say About Us</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for review in reviews %}
+    <div class="card bg-gray-200 p-6 rounded-xl shadow-sm">
+        <h3 class="text-lg font-bold text-blue-600">{{ review.donor.user.username }}</h3>
+        <p class="text-gray-700 mt-2">{{ review.review_text }}</p>
+        <p class="text-yellow-500 mt-2">Rating: 
+            {% for star in review.stars %}
+                {{ star }}
+            {% endfor %}
+        </p>
+    </div>
+    {% empty %}
+    <p class="text-gray-600 italic text-center col-span-3">No reviews available yet.</p>
+    {% endfor %}
+</div>
+
+   <!-- patient -->
+
+
+   <!-- Donor Reviews Section -->
+  <h2 class="text-2xl font-bold text-gray-800 mt-10 mb-4 text-center">What Patient Say About Us</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for review in patient_reviews %}
+    <div class="card bg-gray-200 p-6 rounded-xl shadow-sm">
+        <h3 class="text-lg font-bold text-blue-600">{{ review.patient.user.username }}</h3>
+        <p class="text-gray-700 mt-2">{{ review.review_text }}</p>
+        <p class="text-yellow-500 mt-2">Rating: 
+            {% for star in review.stars %}
+                {{ star }}
+            {% endfor %}
+        </p>
+    </div>
+    {% empty %}
+    <p class="text-gray-600 italic text-center col-span-3">No reviews available yet.</p>
+    {% endfor %}
+</div>
+
+</main>    
+
+
+{% endblock %}

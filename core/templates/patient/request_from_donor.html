@@ -1,0 +1,33 @@
+{% extends 'patient/patient_base.html' %}
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-6">Request Blood From Donor</h2>
+
+    {% if can_request %}
+<form method="POST" class="space-y-4">
+    {% csrf_token %}
+    <label class="block">
+        Select Donor:
+        <select name="donor_id" class="input input-bordered w-full" required>
+            {% for donor in available_donors %}
+                <option value="{{ donor.id }}">{{ donor.user.username }} ({{ donor.blood_group }})</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label class="block">
+        Units:
+        <input type="number" name="units" class="input input-bordered w-full" min="1" required>
+    </label>
+
+    <button type="submit" class="btn btn-primary w-full">Send Request</button>
+</form>
+{% else %}
+<p class="text-red-500 font-bold">
+    You already have {{ patient_units }} unit(s) in stock. You cannot request from donors.
+</p>
+{% endif %}
+
+   
+</div>
+{% endblock %}

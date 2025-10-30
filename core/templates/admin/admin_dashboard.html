@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+
+<!-- Admin Sidebar -->
+<div class="flex min-h-screen ">
+    <!-- Sidebar -->
+    {% block sidebar %}
+    <aside class="w-1/4 bg-gray-800  text-white min-h-screen p-6 ">
+        <h2 class="text-lg font-bold mb-6">Admin Menu</h2>
+        <ul>
+            <li class="mb-4">
+                <a id="all-donations-link" href="{% url 'all_donations' %}" class="block p-2 rounded hover:bg-gray-700">All Donations</a>
+            </li>
+            <li class="mb-4">
+                <a id="blood-stock-link" href="{% url 'blood_stock' %}" class="block p-2 rounded hover:bg-gray-700">Blood Stock</a>
+            </li>
+            <li class="mb-4">
+                <a id="all-requests-link" href="" class="block p-2 rounded hover:bg-gray-700">Blood Requests</a>
+            </li>
+        </ul>
+    </aside>
+    {% endblock %}
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-6">
+        <div id="admin-content">
+            {% block content %}
+            <h2 class="text-2xl font-bold mb-4">Admin Dashboard</h2>
+            <p>Welcome, {{ request.user.username }}!</p>
+            {% endblock %}
+        </div>
+    </main>
+</div>
+
+<!-- AJAX Script -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Function to load content via AJAX
+        function loadContent(url) {
+            fetch(url, {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest' // Indicate that this is an AJAX request
+                }
+            })
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById("admin-content").innerHTML = html;
+            })
+            .catch(error => console.error("Error loading content:", error));
+        }
+
+        // Add event listeners to sidebar links
+        document.querySelectorAll("aside a").forEach(link => {
+            link.addEventListener("click", function (e) {
+                e.preventDefault(); // Prevent default link behavior
+                const url = this.getAttribute("href");
+                loadContent(url);
+            });
+        });
+    });
+</script>

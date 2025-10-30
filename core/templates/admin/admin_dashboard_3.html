@@ -1,0 +1,14 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block content %}
+<div class="p-6">
+    <h2 class="text-2xl font-bold mb-4">Admin Dashboard</h2>
+    <p>Welcome, {{ request.user.username }}!</p>
+    
+    <h3 class="text-lg font-semibold">Donations</h3>
+    <p>Total Donations: {{ donations.count }}</p>
+
+    <h3 class="text-lg font-semibold">Blood Stocks</h3>
+    <p>Total Blood Stocks: {{ blood_stocks.count }}</p>
+</div>
+{% endblock %}

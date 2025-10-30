@@ -1,0 +1,37 @@
+{% extends 'admin/admin_base.html' %}
+{% load custom_filters %}
+{% block content %}
+    <div class="overflow-x-auto">
+        <table class="table w-full table-zebra">
+            <thead>
+                <tr>
+                    <th>Donor</th>
+                    <th>Blood Group</th>
+                    <th>Units</th>
+                    <th>Units in Stock</th>  
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for blood_request in blood_requests %}
+                    <tr>
+                        <td>{{ blood_request.donor.user.username }}</td>
+                        <td>{{ blood_request.blood_group }}</td>
+                        <td>{{ blood_request.units }}</td>
+                       <td>{{stock_data|get_item:blood_request.id}}</td>
+                        <td>{{ blood_request.status }}</td>
+                        <td>
+                            {% if blood_request.status == 'Pending' %}
+                                <a href="{% url 'approve_blood_request' request_id=blood_request.id %}" class="btn btn-success">Approve</a>
+                                <a href="{% url 'reject_blood_request' request_id=blood_request.id %}" class="btn btn-danger">Reject</a>
+                            {% else %}
+                                {{ blood_request.status }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

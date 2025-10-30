@@ -1,0 +1,67 @@
+{% extends 'donor/donor_base.html' %}
+
+{% block content %}
+<div class="container mx-auto p-6 bg-white shadow-md rounded-lg">
+    <h1 class="text-2xl font-semibold text-center mb-4">Incoming Requests</h1>
+
+    <!-- Donor-to-Donor Requests -->
+    <h2 class="text-xl font-semibold mt-6 mb-2 text-red-700">Requests from Other Donors</h2>
+    <table class="min-w-full bg-white border mb-8">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="py-2 px-4">Requester</th>
+                <th class="py-2 px-4">Blood Group</th>
+                <th class="py-2 px-4">Units</th>
+                <th class="py-2 px-4">Request Date</th>
+                <th class="py-2 px-4">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for request in donor_to_donor_requests %}
+            <tr>
+                <td class="py-2 px-4">{{ request.donor.user.username }}</td>
+                <td class="py-2 px-4">{{ request.blood_group }}</td>
+                <td class="py-2 px-4">{{ request.units }}</td>
+                <td class="py-2 px-4">{{ request.request_date }}</td>
+                <td class="py-2 px-4">
+                    <a href="{% url 'handle_request' request.id 'accept' %}" class="bg-green-500 hover:bg-green-600 text-white py-1 px-3 rounded">Accept</a>
+                    <a href="{% url 'handle_request' request.id 'reject' %}" class="bg-red-500 hover:bg-red-600 text-white py-1 px-3 rounded">Reject</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center py-2 px-4 text-gray-500">No pending donor requests.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Patient-to-Donor Requests -->
+    <h2 class="text-xl font-semibold mt-6 mb-2 text-red-700">Requests from Patients</h2>
+    <table class="min-w-full bg-white border">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="py-2 px-4">Patient</th>
+                <th class="py-2 px-4">Blood Group</th>
+                <th class="py-2 px-4">Units</th>
+                <th class="py-2 px-4">Request Date</th>
+                <th class="py-2 px-4">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for request in patient_to_donor_requests %}
+            <tr>
+                <td class="py-2 px-4">{{ request.patient.user.username }}</td>
+                <td class="py-2 px-4">{{ request.blood_group }}</td>
+                <td class="py-2 px-4">{{ request.units }}</td>
+                <td class="py-2 px-4">{{ request.request_date }}</td>
+                <td class="py-2 px-4">
+                    <a href="{% url 'handle_request' request.id 'accept' %}" class="bg-green-500 hover:bg-green-600 text-white py-1 px-3 rounded">Accept</a>
+                    <a href="{% url 'handle_request' request.id 'reject' %}" class="bg-red-500 hover:bg-red-600 text-white py-1 px-3 rounded">Reject</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center py-2 px-4 text-gray-500">No pending patient requests.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

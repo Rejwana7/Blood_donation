@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="flex">
+    <!-- Sidebar Navigation -->
+    <div class="w-1/4 bg-gray-800 min-h-screen p-4">
+        <h3 class="text-white text-lg font-bold mb-6">Admin Dashboard</h3>
+        <ul>
+            <li class="mb-4">
+                <a href="{% url 'all_donations' %}" class="text-white {% if request.path == '/donations/' %} bg-gray-700 {% endif %}">All Donations</a>
+            </li>
+            <li class="mb-4">
+                <a href="#all-requests" class="text-white">All Blood Requests</a>
+            </li>
+            <li class="mb-4">
+                <a href="{% url 'blood_stock' %}" class="text-white {% if request.path == '/blood-stock/' %} bg-gray-700 {% endif %}">Blood Stock</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="w-3/4 p-6">
+        <!-- All Donations Section -->
+        <section id="all-donations">
+            <h2 class="text-2xl font-bold mb-4">All Donations</h2>
+            <table class="min-w-full bg-white shadow rounded mb-6">
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="p-4">Donor</th>
+                        <th class="p-4">Blood Group</th>
+                        <th class="p-4">Units</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donation in donations %}
+                    <tr class="border-b">
+                        <td class="p-4">{{ donation.donor.user.username }}</td>
+                        <td class="p-4">{{ donation.blood_group }}</td>
+                        <td class="p-4">{{ donation.units }}</td>
+                        <td class="p-4">{{ donation.status }}</td>
+                        <td class="p-4">
+                            {% if donation.status == 'Pending' %}
+                            <a href="{% url 'approve_donation' donation.id %}" class="bg-green-500 text-white px-3 py-1 rounded">Approve</a>
+                            <a href="{% url 'reject_donation' donation.id %}" class="bg-red-500 text-white px-3 py-1 rounded">Reject</a>
+                            {% else %}
+                            <span class="text-gray-500">Processed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Blood Stock Section -->
+        <section id="blood-stock">
+            <h2 class="text-2xl font-bold mt-10 mb-4">Blood Stock</h2>
+            <div class="grid grid-cols-2 gap-4">
+                {% for stock in blood_stocks %}
+                <div class="bg-white p-6 rounded shadow">
+                    <h3 class="text-xl font-bold">{{ stock.blood_group }}</h3>
+                    <p class="mt-2">Units Available: <span class="font-bold">{{ stock.units }}</span></p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

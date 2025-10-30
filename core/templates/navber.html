@@ -1,0 +1,74 @@
+{% load static %}
+
+<header>
+    <nav>
+        <div class="navbar bg-[#1f2937]">
+            <div class="navbar-start">
+                <div class="flex items-center">
+                    <img class="w-24" src="{% static 'logo.png' %}" alt="Logo">
+                    <p class="text-2xl font-bold mt-5 text-white">Blood Bank</p>
+                </div>
+            </div>
+   <!-- navber center -->
+   <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1">
+        {% if request.user.is_authenticated %}
+        {% if user.is_staff %}
+            <li><a href="{% url 'admin_dashboard' %}" class="text-gray-600 lg:text-gray-300">Admin Dashboard</a></li>
+        {% elif user.account.user_type == 'Donor' %}
+            <li><a href="{% url 'donor_dashboard' %}" class="text-gray-600 lg:text-gray-300">Donor Dashboard</a></li>
+        {% elif user.account.user_type == 'Patient' %}
+            <li><a href="{% url 'patient_dashboard' %}" class="text-gray-600 lg:text-gray-300">Patient Dashboard</a></li>
+        {% endif %}
+    {% else %}
+        <li><a href="{% url 'homepage' %}" class="text-gray-600 lg:text-gray-300">Home</a></li>
+        <li><a href="{% url 'about_us' %}" class="text-gray-600 lg:text-gray-300">About Us</a></li>
+        <li><a href="{% url 'contact_us' %}" class="text-gray-600 lg:text-gray-300">Contact Us</a></li>
+    {% endif %}
+    </ul>
+</div>
+            <div class="navbar-end">
+                <div class="dropdown">
+                    <label tabindex="0" class="btn btn-ghost pr-10">
+                        <i class="fas fa-user text-white"></i>
+                    </label>
+                    <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-32 shadow-lg right-0">
+                     
+                     
+                      {% if request.user.is_authenticated %}
+                      
+                     
+                      <li><a href="{% url 'logout' %}">LogOut</a></li>
+                      <li><a href="{% url 'profile'%}">Profile</a></li>
+                  {% else %}
+                      <li><a href="{% url 'register' %}">Register</a></li>
+                      <li><a href="{% url 'login' %}">Login</a></li>
+                  {% endif %}
+                        
+                    </ul>
+                </div>
+    
+
+                <input type="checkbox" id="menu-toggle" class="hidden">
+                <label for="menu-toggle" class="btn btn-ghost lg:hidden">
+                    <i class="fa-solid fa-bars text-white"></i>
+                </label>
+
+                <ul id="mobile-navbar" class="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow text-lg font-medium right-0 hidden lg:hidden"> <li><a href="{% url 'homepage' %}">Home</a></li>
+                    <li><a href="{% url 'about_us' %}">About Us</a></li>
+                    <li><a href="{% url 'contact_us' %}">Contact Us</a></li>
+                   
+                </ul>
+
+                
+            </div>
+        </div>
+    </nav>
+</header>
+
+<style>
+    /* Add this CSS */
+    #menu-toggle:checked ~ #mobile-navbar {
+        display: block; /* Show the menu when the checkbox is checked */
+    }
+</style>

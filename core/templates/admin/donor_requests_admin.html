@@ -1,0 +1,95 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+{% load custom_filters %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Donor Blood Requests From Stock</h2>
+
+    <!-- Pending Requests -->
+    <h4 class="mb-2">Pending Requests</h4>
+    {% if pending_requests %}
+    <table class="table table-bordered table-striped">
+        <thead class="table-danger">
+            <tr>
+                <th>ID</th>
+                <th>Donor</th>
+                <th>Blood Group</th>
+                <th>Units</th>
+                <th>Requested For</th>
+                <th>Date</th>
+                <th>Available Stock</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in pending_requests %}
+            <tr>
+                <td>{{ req.id }}</td>
+                <td>{{ req.donor.user.username }}</td>
+                <td>{{ req.blood_group }}</td>
+                <td>{{ req.units }}</td>
+                <td>
+                    {% if req.requested_for %}
+                        {{ req.requested_for.user.username }}
+                    {% elif req.unregistered_patient_name %}
+                        {{ req.unregistered_patient_name }}
+                    {% else %}
+                        Self
+                    {% endif %}
+                </td>
+               <td class="border p-2">{{ req.request_date }}</td>
+               <td>{{ stock_data|get_item:req.id }}</td>
+                <td>
+                    <a href="{% url 'approve_blood_request' req.id %}" class="btn btn-success btn-sm">Approve</a>
+                    <a href="{% url 'reject_blood_request' req.id %}" class="btn btn-danger btn-sm">Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No pending requests found.</p>
+    {% endif %}
+
+    <!-- Processed Requests -->
+    <h4 class="mt-5 mb-2">Processed Requests</h4>
+    {% if processed_requests %}
+    <table class="table table-bordered">
+        <thead class="table-secondary">
+            <tr>
+                <th>ID</th>
+                <th>Donor</th>
+                <th>Blood Group</th>
+                <th>Units</th>
+                <th>Requested For</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in processed_requests %}
+            <tr>
+                <td>{{ req.id }}</td>
+                <td>{{ req.donor.user.username }}</td>
+                <td>{{ req.blood_group }}</td>
+                <td>{{ req.units }}</td>
+                <td>
+                    {% if req.requested_for %}
+                        {{ req.requested_for.user.username }}
+                    {% elif req.unregistered_patient_name %}
+                        {{ req.unregistered_patient_name }}
+                    {% else %}
+                        Self
+                    {% endif %}
+                </td>
+                <td>{{ req.status }}</td>
+               <td class="border p-2">{{ req.request_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No processed requests yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

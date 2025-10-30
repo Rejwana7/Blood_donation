@@ -1,0 +1,82 @@
+{% extends 'admin/admin_base.html' %}
+{% load custom_filters %}
+{% block content %}
+
+<h3 class="text-xl font-semibold mt-6 mb-3">Pending Blood Requests</h3>
+<table class="min-w-full border border-gray-300 table-auto">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="border p-2 text-left">Patient</th>
+            <th class="border p-2 text-left">Blood Group</th>
+            <th class="border p-2 text-left">Units</th>
+            <th class="border p-2 text-left">Stock Units</th>
+            <th class="border p-2 text-left">Request Date</th>
+            <th class="border p-2 text-left">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for request in pending_requests %}
+        <tr>
+            <td class="border p-2">
+                {% if request.requested_for %}
+                    {{ request.requested_for.user.username }}
+                {% elif request.unregistered_patient_name %}
+                    {{ request.unregistered_patient_name }}
+                {% else %}
+                    {{ request.donor.user.username }}
+                {% endif %}
+            </td>
+            <td class="border p-2">{{ request.blood_group }}</td>
+            <td class="border p-2">{{ request.units }}</td>
+            <td class="border p-2">{{ stock_data|get_item:request.id }}</td>
+            <td class="border p-2">{{ request.request_date }}</td>
+            <td class="border p-2">
+                <a href="{% url 'approve_blood_request' request.id %}" class="btn btn-success">Approve</a>
+                <a href="{% url 'reject_blood_request' request.id %}" class="btn btn-danger">Reject</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="border p-2 text-center">No pending requests.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3 class="text-xl font-semibold mt-6 mb-3">Processed Requests</h3>
+<table class="min-w-full border border-gray-300 table-auto">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="border p-2 text-left">Patient</th>
+            <th class="border p-2 text-left">Blood Group</th>
+            <th class="border p-2 text-left">Units</th>
+            <th class="border p-2 text-left">Status</th>
+            <th class="border p-2 text-left">Request Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for request in processed_requests %}
+        <tr>
+            <td class="border p-2">
+                {% if request.requested_for %}
+                    {{ request.requested_for.user.username }}
+                {% elif request.unregistered_patient_name %}
+                    {{ request.unregistered_patient_name }}
+                {% else %}
+                    {{ request.donor.user.username }}
+                {% endif %}
+            </td>
+            <td class="border p-2">{{ request.blood_group }}</td>
+            <td class="border p-2">{{ request.units }}</td>
+            <td class="border p-2">{{ request.status }}</td>
+            <td class="border p-2">{{ request.request_date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="border p-2 text-center">No processed requests.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

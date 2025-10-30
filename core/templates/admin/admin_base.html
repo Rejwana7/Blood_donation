@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+     <!-- tailswind css+daisy ul -->
+     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+     <script src="https://cdn.tailwindcss.com"></script>
+      <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- font awesome -->
+    <script src="https://kit.fontawesome.com/8c5eb01a76.js" crossorigin="anonymous"></script>
+
+    <!-- tailswind css+daisy ul -->
+     
+</head>
+<body class="font-sans bg-gray-100">
+    {% include 'messages.html' %}
+    
+<!-- end  -->
+<!-- start -->
+<nav>
+    <div class="navbar bg-[#1f2937]">
+        <div class="navbar-start">
+            <div class="flex items-center">
+                <img class="w-24" src="{% static 'logo.png' %}" alt="Logo">
+                <p class="text-2xl font-bold mt-5 text-white">Blood Bank</p>
+            </div>
+        </div>
+
+        <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1">
+              
+                {% if request.user.is_authenticated %}
+                        {% if user.is_staff %}
+                            <li><a href="{% url 'admin_dashboard' %}" class="text-gray-600 lg:text-gray-300">Admin Dashboard</a></li>
+                        {% elif user.account.user_type == 'Donor' %}
+                            <li><a href="{% url 'donor_dashboard' %}" class="text-gray-600 lg:text-gray-300">Donor Dashboard</a></li>
+                        {% elif user.account.user_type == 'Patient' %}
+                            <li><a href="{% url 'patient_dashboard' %}" class="text-gray-600 lg:text-gray-300">Patient Dashboard</a></li>
+                        {% endif %}
+                        <li><a href="{% url 'blooddonation' %}" class="text-gray-600 lg:text-gray-300">Donate</a></li>
+                    {% else %}
+                        <li><a href="{% url 'homepage' %}" class="text-gray-600 lg:text-gray-300">Home</a></li>
+                        <li><a href="{% url 'about_us' %}" class="text-gray-600 lg:text-gray-300">About Us</a></li>
+                        <li><a href="{% url 'contact_us' %}" class="text-gray-600 lg:text-gray-300">Contact Us</a></li>
+                    {% endif %}
+            </ul>
+        </div>
+
+        <div class="navbar-end">
+            <div class="dropdown">
+                <label tabindex="0" class="btn btn-ghost pr-10">
+                    <i class="fas fa-user text-white"></i>
+                </label>
+                <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-32 shadow-lg right-0">
+                 
+                  <!-- <li><a href="{% url 'login' %}">Login</a></li>
+                  <li><a href="{% url 'register' %}">Register</a></li> -->
+
+                  {% if request.user.is_authenticated %}
+                  <li><a href="{% url 'logout' %}">LogOut</a></li>
+                  <li><a href="">Profile</a></li>
+                  {% if user.is_staff %}
+                      <li><a href="{% url 'admin_dashboard' %}">Admin Dashboard</a></li>
+                  {% elif user.account.user_type == 'Donor' %}
+                      <li><a href="{% url 'donor_dashboard' %}">Donor Dashboard</a></li>
+                  {% elif user.account.user_type == 'Patient' %}
+                      <li><a href="{% url 'patient_dashboard' %}">Patient Dashboard</a></li>
+                  {% endif %}
+              {% else %}
+                  <li><a href="{% url 'register' %}">Register</a></li>
+                  <li><a href="{% url 'login' %}">Login</a></li>
+              {% endif %}
+                    
+                </ul>
+            </div>
+
+            <!-- Mobile Navbar Toggle -->
+            <input type="checkbox" id="menu-toggle" class="hidden">
+            <label for="menu-toggle" class="btn btn-ghost lg:hidden">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+            <ul id="mobile-navbar" class="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow text-lg font-medium right-0 hidden">
+                <li><a class="text-gray-600 lg:text-gray-300">Home</a></li>
+                <li><a class="text-gray-600 lg:text-gray-300">About Us</a></li>
+                <li><a class="text-gray-600 lg:text-gray-300">Donor</a></li>
+                <li><a class="text-gray-600 lg:text-gray-300">Contact Us</a></li>
+                {% if request.user.is_authenticated %}
+                <li><a href="{% url 'blooddonation' %}">Donate</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+
+
+    <!-- Sidebar and Navbar -->
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-1/4 bg-gray-800 text-white min-h-screen p-6">
+            <h2 class="text-lg font-bold mb-6">Admin Menu</h2>
+            <ul>
+                <li class="mb-4">
+                    <a href="{% url 'all_donations' %}" class="block p-2 rounded hover:bg-gray-700">All Donations</a>
+                </li>
+                <li class="mb-4">
+                    <a href="{% url 'blood_stock' %}" class="block p-2 rounded hover:bg-gray-700">Blood Stock</a>
+                </li>
+                
+
+                <li class="mb-4">
+                    <a href="{%url 'blood_stock_admin' %}" class="block p-2 rounded hover:bg-gray-700">Blood Stock For Patient</a>
+                </li>
+              
+
+                <li class="mb-4">
+                    <a href="{% url 'request_history' %}" class="block p-2 rounded hover:bg-gray-700">Request History Patient</a>
+                </li>
+                <li class="mb-4">
+        <a href="{% url 'donor_requests_admin' %}" class="block p-2 rounded hover:bg-gray-700">
+            Donor Requests
+        </a>
+    </li>
+            </ul>
+
+            
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-6">
+            {% block content %}
+            <!-- The content will change based on the view -->
+            {% endblock %}
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center py-4">
+        <p>&copy; 2024 Blood Donation Management</p>
+    </footer>
+</body>
+
+
+</html>

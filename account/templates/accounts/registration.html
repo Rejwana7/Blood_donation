@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-lg mx-auto">
+        <h2 class="text-2xl font-bold mb-6 text-center">Register</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            {{ form.non_field_errors }}
+            
+            <div class="mb-4">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+            </div>
+            
+            <div class="mb-4">
+                {{ form.email.label_tag }}
+                {{ form.email }}
+            </div>
+            
+            <div class="mb-4">
+                {{ form.password1.label_tag }}
+                {{ form.password1 }}
+            </div>
+            
+            <div class="mb-4">
+                {{ form.password2.label_tag }}
+                {{ form.password2 }}
+            </div>
+            
+            <div class="mb-4">
+                {{ form.user_type.label_tag }}
+                {{ form.user_type }}
+            </div>
+
+            <div class="mb-4">
+                {{ form.age.label_tag }}
+                {{ form.age }}
+            </div>
+
+            <div class="mb-4" id="blood-group-field">
+                {{ form.blood_group.label_tag }}
+                {{ form.blood_group }}
+            </div>
+            
+            <div class="mb-4" id="availability-field">
+                <label>{{ form.is_available.label_tag }}
+                    {{ form.is_available }}
+                </label>
+            </div>
+
+            <div class="mb-4">
+                {{ form.gender.label_tag }}
+                {{ form.gender }}
+            </div>
+            
+            <div class="mb-4">
+                {{ form.birth_date.label_tag }}
+                {{ form.birth_date }}
+            </div>
+
+            <div class="mb-4">
+                {{ form.profile_image.label_tag }}
+                {{ form.profile_image }}
+            </div>
+            
+            <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                Register
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // JavaScript to toggle the availability field based on user type
+        document.addEventListener('DOMContentLoaded', function() {
+            const userTypeField = document.querySelector('select[name="user_type"]');
+            const availabilityField = document.getElementById('availability-field');
+            const bloodGroupField = document.getElementById('blood-group-field');
+
+            function toggleFields() {
+                if (userTypeField.value === 'Donor') {
+                    availabilityField.style.display = 'block';
+                    bloodGroupField.style.display = 'block';
+                } else {
+                    availabilityField.style.display = 'none';
+                    bloodGroupField.style.display = 'none';
+                }
+            }
+
+            userTypeField.addEventListener('change', toggleFields);
+            toggleFields(); // Initial check
+        });
+    </script>
+{% endblock %}
